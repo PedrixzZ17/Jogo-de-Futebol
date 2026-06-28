@@ -14,6 +14,14 @@ add_executable(Football2026
 
 target_include_directories(Football2026 PRIVATE include)
 
+if(MINGW)
+    target_link_options(Football2026 PRIVATE
+        -static
+        -static-libgcc
+        -static-libstdc++
+    )
+endif()
+
 find_package(OpenGL)
 
 if(OpenGL_FOUND)
